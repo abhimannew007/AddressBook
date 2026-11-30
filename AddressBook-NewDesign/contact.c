@@ -139,6 +139,17 @@ static bool valid_email(const char *email)
             return false;
     }
 
+    /* The local part must start and end with a letter or digit and may not
+       contain consecutive dots. */
+    if (!isalnum((unsigned char)email[0]) || !isalnum((unsigned char)at[-1]))
+        return false;
+
+    for (const char *p = email; p + 1 < at; p++)
+    {
+        if (p[0] == '.' && p[1] == '.')
+            return false;
+    }
+
     for (size_t i = 0; i < sizeof allowedDomains / sizeof allowedDomains[0]; i++)
     {
         if (equals_ignore_case(at + 1, allowedDomains[i]))

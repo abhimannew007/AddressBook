@@ -1,0 +1,14 @@
+# ---- Compiled output ----
+*.o
+*.obj
+*.exe
+*.out
+a.out
+addressbook
+
+# ---- Editor / OS junk ----
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store

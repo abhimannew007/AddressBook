@@ -1,21 +1,12 @@
 #include <stdio.h>
-#include <stdlib.h>
 
+#include "app.h"
 #include "contact.h"
 #include "file.h"
 #include "input.h"
 
 static AddressBook addressBook;
 static int contactsSaved;
-
-static void saveOnExit(void)
-{
-    if (contactsSaved)
-        return;
-
-    if (saveContactsToFile(&addressBook) != 0)
-        fprintf(stderr, "Error: could not save contacts to %s.\n", DATA_FILE);
-}
 
 static void printMenu(void)
 {
@@ -28,21 +19,19 @@ static void printMenu(void)
     printf("6. Exit\n");
 }
 
-int main(void)
+int run_address_book(void)
 {
     int choice;
 
+    contactsSaved = 0;
     initialize(&addressBook);
-
-    /* Guarantees that contacts typed before EOF/Ctrl+Z are not lost. */
-    atexit(saveOnExit);
 
     for (;;)
     {
         printMenu();
 
         if (!readInt("Enter your choice: ", &choice))
-            break; /* end of input: leave through saveOnExit() */
+            break; /* end of input */
 
         switch (choice)
         {
@@ -89,6 +78,15 @@ int main(void)
         }
     }
 
+    /* End of input (EOF / Ctrl+Z): still persist whatever was entered. */
     printf("\n");
-    return 0;
+    if (!contactsSaved)
+        contactsSaved = (saveAndExit(&addressBook) == 0);
+
+    return contactsSaved ? 0 : 1;
+}
+
+int main(void)
+{
+    return run_address_book();
 }

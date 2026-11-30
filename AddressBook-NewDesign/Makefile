@@ -7,7 +7,7 @@ OBJS    = $(SRCS:.c=.o)
 $(TARGET): $(OBJS)
 	$(CC) $(CFLAGS) -o $@ $(OBJS)
 
-%.o: %.c contact.h file.h input.h populate.h
+%.o: %.c app.h contact.h file.h input.h populate.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
